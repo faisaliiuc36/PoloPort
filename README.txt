@@ -45,3 +45,8 @@ TECHNICAL NOTES
 - The image manifest is generated during every GitHub Actions deployment.
 - The WhatsApp button opens a prefilled enquiry in WhatsApp; it does not send automatically.
 - This is a free static hosting setup, subject to GitHub's current Pages usage limits.
+
+
+UPDATE (v2): The site now builds the product list from products.xlsx.
+To add a product: upload the photo to /images, add a row in products.xlsx (Image | Product Name | Available Size | Price), upload the new products.xlsx. images.json is only a fallback now.
+Rows appear in Excel order. Photos without a row are not shown.

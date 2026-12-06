@@ -105,6 +105,7 @@ async function getExcelRows(){
    const filename=normalize(normalized['image']??normalized['image filename']??normalized['photo']??normalized['filename']);
    if(!filename)continue;
    map.set(filename.toLowerCase(),{
+    file:filename,
     name:normalize(normalized['product name']??normalized['name']??normalized['title']),
     size:normalize(normalized['available size']??normalized['size']??normalized['sizes']),
     price:formatPrice(normalized['price']??normalized['wholesale price'])
@@ -127,7 +128,7 @@ function render(){
  view=products.filter(p=>(!q||p.name.toLowerCase().includes(q))&&(!only||chosen.has(p.fn)));
  $('#cnt').textContent=view.length+(view.length===1?' style':' styles');
  if(!view.length){grid.innerHTML='<div class="empty">'+(only?'Nothing picked yet — tap the ♥ on a style you like.':'No styles match your search.')+'</div>';return}
- grid.innerHTML=view.map((p,i)=>`<article class="c${chosen.has(p.fn)?' on':''}" data-i="${i}" style="--d:${(i%4)*.08}s"><div class="ph"><img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy"><button class="hb" aria-label="Pick ${esc(p.name)}">♥</button></div><h3>${esc(p.name)}</h3>${info(p)?`<div class="m">${esc(info(p))}</div>`:''}</article>`).join('');
+ grid.innerHTML=view.map((p,i)=>`<article class="c${chosen.has(p.fn)?' on':''}" data-i="${i}" style="--d:${(i%4)*.08}s"><div class="ph"><img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" onerror="this.closest('.c').style.display='none'"><button class="hb" aria-label="Pick ${esc(p.name)}">♥</button></div><h3>${esc(p.name)}</h3>${info(p)?`<div class="m">${esc(info(p))}</div>`:''}</article>`).join('');
  reveal()}
 function dock(){const n=chosen.size,ps=products.filter(p=>chosen.has(p.fn));
  $('#pc').textContent=n;$('#dn').textContent=n+(n===1?' picked':' picked');
@@ -170,11 +171,11 @@ $('#yr').textContent=new Date().getFullYear();
 async function load(){
  try{let items;
   if(window.EMBED)items=EMBED;
-  else{const [files,excel]=await Promise.all([getImageList(),getExcelRows()]),order=[...excel.keys()];
+  else{const excel=await getExcelRows();let files=[...excel.values()].map(r=>r.file);
+   if(!files.length)files=await getImageList(); // fallback if Excel is empty/unavailable
    items=files.filter(f=>/\.(jpe?g|png|webp|gif|avif)$/i.test(f)).map(f=>{const r=excel.get(f.toLowerCase())||{};
     const stem=f.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ').trim();
-    return{fn:f,image:asset('images/'+f),name:r.name||stem.replace(/\b\w/g,c=>c.toUpperCase()),size:r.size,price:r.price}});
-   const ix=p=>{const k=order.indexOf(p.fn.toLowerCase());return k<0?999:k};items.sort((a,b)=>ix(a)-ix(b))}
+    return{fn:f,image:asset('images/'+f),name:r.name||stem.replace(/\b\w/g,c=>c.toUpperCase()),size:r.size,price:r.price}})}
   products=items;chosen=new Set([...chosen].filter(x=>items.some(p=>p.fn===x)));
   ['a','b','c'].forEach((k,i)=>{const el=$('.fl.'+k),p=items[i];if(p){el.src=p.image;el.onload=()=>el.classList.add('ok')}});
   render();dock();
