@@ -86,6 +86,16 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:40px 0 10px}
 .sz{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.szb{min-width:48px;padding:8px 12px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-size:14px;display:grid;place-items:center;line-height:1.15}.szb small{font-size:10px;color:var(--pink)}.szb.on{border-color:var(--ink);background:var(--ink);color:#fff}.szb.on small{color:var(--sun)}.szb.out{opacity:.45;text-decoration:line-through}
 #mds{font-size:14px;line-height:1.5;margin:0 0 8px;white-space:pre-line}#mdt{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13px;margin:0 0 8px}#mdt dt{color:var(--mut)}#mdt dd{margin:0;white-space:pre-line}
 .ft{position:sticky;bottom:0;background:#fff;padding:10px 16px 16px}.ft .pk{width:100%;padding:14px}.pk:disabled{opacity:.5}
+.box .big{aspect-ratio:4/5;max-height:58vh;overflow:hidden}
+.reel{position:absolute;inset:0;overflow:hidden;background:#f3ece1}.reel img{will-change:transform;transform-origin:center;width:100%;height:100%;object-fit:cover}
+.tz{position:absolute;inset:0;z-index:2;touch-action:pan-y}.bars{position:absolute;z-index:3;top:9px;left:10px;right:56px;display:flex;gap:4px;pointer-events:none}
+.bars b{flex:1;height:3px;background:rgba(43,33,64,.2);border-radius:3px;overflow:hidden}.bars i{display:block;height:100%;background:var(--ink);transform:scaleX(0);transform-origin:left}
+.box .nv,.box .cl,.rp{z-index:4}.rp{position:absolute;right:12px;bottom:14px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,246,234,.9);font-size:11px;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.cap{position:absolute;z-index:3;left:12px;bottom:14px;right:62px;pointer-events:none;background:rgba(255,246,234,.88);backdrop-filter:blur(8px);padding:10px 14px 11px;border-radius:16px;font:400 18px/1.25 Georgia,'Times New Roman',serif;color:var(--ink);transition:opacity .45s}
+.cap.t{font-size:24px}.cap.out{opacity:0}.cap span{display:inline-block;opacity:0;transform:translateY(14px);animation:wr .6s cubic-bezier(.2,.8,.2,1) calc(var(--k)*70ms + 120ms) forwards}
+.cap small{display:block;font:500 15px Fredoka,sans-serif;color:var(--pink);margin-top:3px;opacity:0;animation:wr .6s .55s forwards}
+.cap.fin::after{content:'';display:block;height:2px;width:0;background:#1f8a70;margin-top:6px;animation:ul .9s .5s forwards}
+@keyframes wr{to{opacity:1;transform:none}}@keyframes ul{to{width:62%}}
 </style></head><body>
 <div id="prog"></div>
 <header><div class="nav"><a class="logo" href="#">Polo<b>Port</b></a><button id="pill" aria-label="Show picked">♥ <span id="pc">0</span> picked</button></div></header>
@@ -100,7 +110,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:40px 0 10px}
 </main>
 <div id="dock" role="button" aria-label="Open send options"><div class="st" id="st"></div><span id="dn"></span><button class="go" aria-label="Open send options"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button></div>
 <div class="sc" id="sc"></div><div id="sheet" aria-label="Send your picks"><div class="hd"></div><div class="pr"><div class="ps" id="ps"></div><button class="tr" id="clr" aria-label="Clear all picks" title="Clear all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></button></div><div class="r3"><div class="seg" id="seg"><i></i><button class="on" data-t="0" aria-label="Order from PoloPort"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/></svg></button><button data-t="1" aria-label="Share with friends"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button></div><div class="act" id="act"></div></div></div>
-<div id="md"><div class="box"><div class="big"><img id="mi" alt=""><button class="nv l" id="pv" aria-label="Previous">‹</button><button class="nv r" id="nx" aria-label="Next">›</button><button class="cl" id="cl" aria-label="Close">✕</button></div><div class="th" id="th"></div><div class="inf2"><div class="rw"><h2 id="mn"></h2><b id="mpr"></b></div><div class="cd" id="mc"></div><div class="sz" id="msz"></div><p id="mds"></p><dl id="mdt"></dl></div><div class="ft"><button class="pk" id="mp"></button></div></div></div>
+<div id="md"><div class="box"><div class="big"><div class="reel"><img id="mi" alt=""></div><div class="bars" id="bars"></div><div class="tz" id="tz"></div><div class="cap" id="cap"></div><button class="rp" id="rp" aria-label="Pause">❚❚</button><button class="nv l" id="pv" aria-label="Previous">‹</button><button class="nv r" id="nx" aria-label="Next">›</button><button class="cl" id="cl" aria-label="Close">✕</button></div><div class="th" id="th"></div><div class="inf2"><div class="rw"><h2 id="mn"></h2><b id="mpr"></b></div><div class="cd" id="mc"></div><div class="sz" id="msz"></div><p id="mds"></p><dl id="mdt"></dl></div><div class="ft"><button class="pk" id="mp"></button></div></div></div>
 <div id="toast"></div>
 <script>
 const ROOT=new URL('.',location.href);
@@ -161,16 +171,45 @@ grid.addEventListener('click',e=>{const c=e.target.closest('.c');if(!c)return;co
  if(e.target.closest('.hb')){if(p.soldOut)toast('Sold out');else if(!chosen.has(p.fn)&&p.sizes&&p.sizes.length)openModal(+c.dataset.i);else toggle(p.fn,c)}else if(e.target.closest('.ph'))openModal(+c.dataset.i)});
 let gi=0,sz={};try{sz=JSON.parse(localStorage.getItem('pps')||'{}')}catch(e){}
 const saveSz=()=>{try{localStorage.setItem('pps',JSON.stringify(sz))}catch(e){}};
-function gal(p){const g=p.gallery&&p.gallery.length?p.gallery:[p.image];$('#mi').src=g[gi]||'';$('#th').innerHTML=g.length>1?g.map((u,i)=>`<img src="${esc(u)}" class="${i===gi?'on':''}" data-g="${i}" alt="">`).join(''):''}
+/* ---- motion reel: camera moves + captions, like a short product video ---- */
+const R={key:'',on:0,i:0,t:0,last:0,hold:0,up:0,f:{s:1,x:0,y:0},cur:{s:1,x:0,y:0},p:null,L:[],id:0};
+const cam=(s,fx,fy)=>{const m=(s-1)/2*100,cl=v=>Math.max(-m,Math.min(m,v));return{s,x:cl(-(fx-.5)*s*100),y:cl(-(fy-.5)*s*100)}};
+const SC=[{c:cam(1.08,.5,.5),d:2600},{c:cam(2.2,.45,.42),d:3000},{c:cam(2.5,.5,.2),d:2800},{c:cam(2.6,.78,.62),d:2800},{c:cam(1,.5,.5),d:2600}];
+const TR=c=>`translate(${c.x}%,${c.y}%) scale(${c.s})`,ez=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,lp=(a,b,k)=>a+(b-a)*k;
+const sl=t=>String(t||'').replace(/([.!?])\s+/g,'$1\n').split('\n').map(x=>x.trim()).filter(Boolean);
+function cap(i){const p=R.p,c=$('#cap');let t='',cls='';
+ if(i===0){t=p.name;cls='t'}else if(i<4){t=R.L[i-1]||''}else{t=p.sizes&&p.sizes.length?'Choose your size ↓':'Tap ♡ to pick it ↓';cls='fin'}
+ c.className='cap '+cls;c.style.display=t?'':'none';
+ c.innerHTML=t.split(' ').map((w,k)=>`<span style="--k:${k}">${esc(w)}</span>`).join(' ')+(i===0&&p.price?`<small>${esc(p.price)}</small>`:'')}
+function bars(i){[...$('#bars').children].forEach((b,k)=>b.firstChild.style.transform=k<i?'scaleX(1)':'scaleX(0)')}
+function seek(n){if(n>=SC.length){const g=R.p.gallery||[];if(g.length>1){gi=(gi+1)%g.length;gal(R.p)}else{R.key='';reelStart(R.p)}return}
+ n=Math.max(0,n);R.f=R.cur;R.t=0;R.i=n;bars(n);cap(n)}
+function tick(now){if(!R.on||R.tid!==R.id)return;const img=$('#mi');
+ if(!(R.hold||R.up))R.t+=now-R.last;R.last=now;const sc=SC[R.i],k=Math.min(1,R.t/sc.d),e=ez(k);
+ R.cur={s:lp(R.f.s,sc.c.s,e),x:lp(R.f.x,sc.c.x,e),y:lp(R.f.y,sc.c.y,e)};img.style.transform=TR(R.cur);
+ $('#bars').children[R.i].firstChild.style.transform=`scaleX(${k})`;$('#cap').classList.toggle('out',k>.88);
+ if(k>=1){seek(R.i+1);if(R.tid!==R.id)return}requestAnimationFrame(tick)}
+function reelStart(p){const key=p.fn+':'+gi;if(R.on&&R.key===key)return;R.key=key;R.p=p;R.L=[...sl(p.details),...sl(p.description),...Object.entries(p.extra||{}).map(([k,v])=>k+': '+v)].slice(0,3);
+ R.on=1;R.i=0;R.t=0;R.hold=0;R.f=R.cur={s:1,x:0,y:0};$('#mi').style.transform=TR(R.cur);
+ $('#bars').innerHTML=SC.map(()=>'<b><i></i></b>').join('');cap(0);
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){R.on=0;return}
+ R.id++;R.tid=R.id;R.last=performance.now();requestAnimationFrame(tick)}
+function reelStop(){R.on=0;R.key='';R.id++}
+(()=>{const tz=$('#tz');let ht,held=0;
+ tz.onpointerdown=()=>{held=0;ht=setTimeout(()=>{held=1;R.hold=1},220)};
+ tz.onpointerup=e=>{clearTimeout(ht);if(held){R.hold=0;held=0;return}const r=tz.getBoundingClientRect();seek(R.i+(e.clientX-r.left<r.width*.33?-1:1))};
+ tz.onpointerleave=tz.onpointercancel=()=>{clearTimeout(ht);if(held){R.hold=0;held=0}};
+ $('#rp').onclick=()=>{R.up=R.up?0:1;$('#rp').textContent=R.up?'▶':'❚❚'}})();
+function gal(p,keep){const g=p.gallery&&p.gallery.length?p.gallery:[p.image];$('#mi').src=g[gi]||'';$('#th').innerHTML=g.length>1?g.map((u,i)=>`<img src="${esc(u)}" class="${i===gi?'on':''}" data-g="${i}" alt="">`).join(''):'';if(!keep)reelStart(p)}
 function szr(p){$('#msz').innerHTML=(p.sizes||[]).map(s=>{const out=s.status==='out',low=s.status==='low';return `<button class="szb${sz[p.fn]===s.size?' on':''}${out?' out':''}" data-s="${esc(s.size)}"${out?' disabled':''}>${esc(s.size)}${low?'<small>Low stock</small>':out?'<small>Sold out</small>':''}</button>`}).join('')}
 function pbtn(p){const on=chosen.has(p.fn),b=$('#mp');b.textContent=p.soldOut?'Sold out':on?'♥ Picked — tap to remove':'♡ Pick this';b.classList.toggle('on',on);b.disabled=!!p.soldOut}
-function mpaint(){const p=view[mi];gal(p);if(p.sb&&!p.loaded){p.loaded=1;g('product_images?code=eq.'+encodeURIComponent(p.code)+'&select=thumb,full&order=position').then(r=>{if(r.length){p.gallery=r.map(x=>x.full||x.thumb);if(view[mi]===p)gal(p)}}).catch(()=>{p.loaded=0})}$('#mn').textContent=p.name;$('#mpr').textContent=p.price||'';$('#mc').textContent=p.code?'Code: '+p.code:'';$('#mds').textContent=p.description||'';
+function mpaint(){const p=view[mi];gal(p);if(p.sb&&!p.loaded){p.loaded=1;g('product_images?code=eq.'+encodeURIComponent(p.code)+'&select=thumb,full&order=position').then(r=>{if(r.length){p.gallery=r.map(x=>x.full||x.thumb);if(view[mi]===p)gal(p,1)}}).catch(()=>{p.loaded=0})}$('#mn').textContent=p.name;$('#mpr').textContent=p.price||'';$('#mc').textContent=p.code?'Code: '+p.code:'';$('#mds').textContent=p.description||'';
  const dt=[];if(p.details)dt.push(['Details',p.details]);Object.entries(p.extra||{}).forEach(([k,v])=>dt.push([k,v]));
  $('#mdt').innerHTML=dt.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');szr(p);pbtn(p)}
 $('#msz').onclick=e=>{const b=e.target.closest('.szb');if(!b||b.disabled)return;const p=view[mi];sz[p.fn]=b.dataset.s;saveSz();szr(p)};
 $('#th').onclick=e=>{const i=e.target.closest('img');if(i){gi=+i.dataset.g;gal(view[mi])}};
 function openModal(i){mi=i;gi=0;const m=$('#md');m.style.display='flex';requestAnimationFrame(()=>m.classList.add('v'));mpaint();document.body.style.overflow='hidden'}
-function closeModal(){const m=$('#md');m.classList.remove('v');setTimeout(()=>{m.style.display='none'},250);mi=-1;document.body.style.overflow=''}
+function closeModal(){reelStop();const m=$('#md');m.classList.remove('v');setTimeout(()=>{m.style.display='none'},250);mi=-1;document.body.style.overflow=''}
 const step=d=>{if(mi<0)return;mi=(mi+d+view.length)%view.length;gi=0;mpaint()};
 $('#pv').onclick=()=>step(-1);$('#nx').onclick=()=>step(1);$('#cl').onclick=closeModal;$('#md').onclick=e=>{if(e.target.id==='md')closeModal()};
 $('#mp').onclick=()=>{const p=view[mi];if(p.soldOut)return;if(!chosen.has(p.fn)&&p.sizes&&p.sizes.length&&!sz[p.fn])return toast('Please choose a size');toggle(p.fn,grid.querySelector(`.c[data-i="${mi}"]`))};
