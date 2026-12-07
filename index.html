@@ -4,6 +4,7 @@
 <meta name="theme-color" content="#fff6ea"><title>PoloPort — Wholesale Collection</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <style>
 :root{--bg:#fff6ea;--ink:#2b2140;--pink:#ff5d73;--sun:#ffd23f;--line:#e2d6c3;--mut:#8a8095;--wa:#25d366}
@@ -78,6 +79,13 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:40px 0 10px}
 .hero h1,.hero p,.cta{animation:up .7s cubic-bezier(.2,.8,.2,1) backwards}.hero p{animation-delay:.12s}.cta{animation-delay:.24s}
 @media(min-width:760px){#grid{grid-template-columns:repeat(4,1fr);gap:16px}.hero{padding:48px 56px;min-height:340px}.fl{width:20%}.fl.c{width:15%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.c{opacity:1;transform:none}}
+.so{margin:3px 4px 0;text-align:center;font-size:12px;color:var(--pink);font-weight:500}.so.in{color:#22a06b}.so.low{color:#c47a00}
+.box{max-height:92vh;overflow-y:auto}.box .big{max-height:46vh}
+.th{display:flex;gap:6px;padding:8px 14px 0;overflow-x:auto}.th img{width:46px;height:46px;border-radius:10px;object-fit:cover;border:2px solid transparent;opacity:.65;flex:none;cursor:pointer}.th img.on{border-color:var(--pink);opacity:1}
+.inf2{padding:12px 16px 0}.rw{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.rw h2{margin:0;font-size:20px}.rw b{color:var(--pink);font-size:18px;white-space:nowrap}.cd{font-size:12px;color:var(--mut);margin:2px 0 10px}
+.sz{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.szb{min-width:48px;padding:8px 12px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-size:14px;display:grid;place-items:center;line-height:1.15}.szb small{font-size:10px;color:var(--pink)}.szb.on{border-color:var(--ink);background:var(--ink);color:#fff}.szb.on small{color:var(--sun)}.szb.out{opacity:.45;text-decoration:line-through}
+#mds{font-size:14px;line-height:1.5;margin:0 0 8px;white-space:pre-line}#mdt{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13px;margin:0 0 8px}#mdt dt{color:var(--mut)}#mdt dd{margin:0;white-space:pre-line}
+.ft{position:sticky;bottom:0;background:#fff;padding:10px 16px 16px}.ft .pk{width:100%;padding:14px}.pk:disabled{opacity:.5}
 </style></head><body>
 <div id="prog"></div>
 <header><div class="nav"><a class="logo" href="#">Polo<b>Port</b></a><button id="pill" aria-label="Show picked">♥ <span id="pc">0</span> picked</button></div></header>
@@ -92,7 +100,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:40px 0 10px}
 </main>
 <div id="dock" role="button" aria-label="Open send options"><div class="st" id="st"></div><span id="dn"></span><button class="go" aria-label="Open send options"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button></div>
 <div class="sc" id="sc"></div><div id="sheet" aria-label="Send your picks"><div class="hd"></div><div class="pr"><div class="ps" id="ps"></div><button class="tr" id="clr" aria-label="Clear all picks" title="Clear all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></button></div><div class="r3"><div class="seg" id="seg"><i></i><button class="on" data-t="0" aria-label="Order from PoloPort"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/></svg></button><button data-t="1" aria-label="Share with friends"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button></div><div class="act" id="act"></div></div></div>
-<div id="md"><div class="box"><div class="big"><img id="mi" alt=""><button class="nv l" id="pv" aria-label="Previous">‹</button><button class="nv r" id="nx" aria-label="Next">›</button><button class="cl" id="cl" aria-label="Close">✕</button></div><div class="inf"><div><h2 id="mn"></h2><span id="mm"></span></div><button class="pk" id="mp"></button></div></div></div>
+<div id="md"><div class="box"><div class="big"><img id="mi" alt=""><button class="nv l" id="pv" aria-label="Previous">‹</button><button class="nv r" id="nx" aria-label="Next">›</button><button class="cl" id="cl" aria-label="Close">✕</button></div><div class="th" id="th"></div><div class="inf2"><div class="rw"><h2 id="mn"></h2><b id="mpr"></b></div><div class="cd" id="mc"></div><div class="sz" id="msz"></div><p id="mds"></p><dl id="mdt"></dl></div><div class="ft"><button class="pk" id="mp"></button></div></div></div>
 <div id="toast"></div>
 <script>
 const ROOT=new URL('.',location.href);
@@ -138,7 +146,7 @@ function render(){
  view=products.filter(p=>(!q||p.name.toLowerCase().includes(q))&&(!only||chosen.has(p.fn)));
  $('#cnt').textContent=view.length+(view.length===1?' style':' styles');
  if(!view.length){grid.innerHTML='<div class="empty">'+(only?'Nothing picked yet — tap the ♥ on a style you like.':'No styles match your search.')+'</div>';return}
- grid.innerHTML=view.map((p,i)=>`<article class="c${chosen.has(p.fn)?' on':''}" data-i="${i}" style="--d:${(i%4)*.08}s"><div class="ph"><img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" onerror="this.closest('.c').style.display='none'"><button class="hb" aria-label="Pick ${esc(p.name)}">♥</button></div><h3>${esc(p.name)}</h3>${info(p)?`<div class="m">${esc(info(p))}</div>`:''}</article>`).join('');
+ grid.innerHTML=view.map((p,i)=>`<article class="c${chosen.has(p.fn)?' on':''}" data-i="${i}" style="--d:${(i%4)*.08}s"><div class="ph"><img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" onerror="this.style.visibility='hidden'"><button class="hb" aria-label="Pick ${esc(p.name)}">♥</button></div><h3>${esc(p.name)}</h3>${p.stk?`<div class="so ${p.stk}">${{in:'In stock',low:'Low stock',out:'Sold out'}[p.stk]}</div>`:''}${info(p)?`<div class="m">${esc(info(p))}</div>`:''}</article>`).join('');
  reveal()}
 function dock(){const n=chosen.size,ps=products.filter(p=>chosen.has(p.fn));
  $('#pc').textContent=n;$('#dn').textContent=n+(n===1?' picked':' picked');
@@ -150,14 +158,22 @@ function toggle(fn,card){const on=!chosen.has(fn);on?chosen.add(fn):chosen.delet
  if(only&&!on)setTimeout(render,250);
  if(mi>=0)mpaint();toast(on?'Added to your picks ♥':'Removed')}
 grid.addEventListener('click',e=>{const c=e.target.closest('.c');if(!c)return;const p=view[+c.dataset.i];
- if(e.target.closest('.hb'))toggle(p.fn,c);else if(e.target.closest('.ph'))openModal(+c.dataset.i)});
-function mpaint(){const p=view[mi];$('#mi').src=p.image;$('#mn').textContent=p.name;$('#mm').textContent=info(p)||`${mi+1} of ${view.length}`;
- const on=chosen.has(p.fn),b=$('#mp');b.textContent=on?'♥ Picked':'♡ Pick this';b.classList.toggle('on',on)}
-function openModal(i){mi=i;const m=$('#md');m.style.display='flex';requestAnimationFrame(()=>m.classList.add('v'));mpaint();document.body.style.overflow='hidden'}
+ if(e.target.closest('.hb')){if(p.soldOut)toast('Sold out');else if(!chosen.has(p.fn)&&p.sizes&&p.sizes.length)openModal(+c.dataset.i);else toggle(p.fn,c)}else if(e.target.closest('.ph'))openModal(+c.dataset.i)});
+let gi=0,sz={};try{sz=JSON.parse(localStorage.getItem('pps')||'{}')}catch(e){}
+const saveSz=()=>{try{localStorage.setItem('pps',JSON.stringify(sz))}catch(e){}};
+function gal(p){const g=p.gallery&&p.gallery.length?p.gallery:[p.image];$('#mi').src=g[gi]||'';$('#th').innerHTML=g.length>1?g.map((u,i)=>`<img src="${esc(u)}" class="${i===gi?'on':''}" data-g="${i}" alt="">`).join(''):''}
+function szr(p){$('#msz').innerHTML=(p.sizes||[]).map(s=>{const out=s.status==='out',low=s.status==='low';return `<button class="szb${sz[p.fn]===s.size?' on':''}${out?' out':''}" data-s="${esc(s.size)}"${out?' disabled':''}>${esc(s.size)}${low?'<small>Low stock</small>':out?'<small>Sold out</small>':''}</button>`}).join('')}
+function pbtn(p){const on=chosen.has(p.fn),b=$('#mp');b.textContent=p.soldOut?'Sold out':on?'♥ Picked — tap to remove':'♡ Pick this';b.classList.toggle('on',on);b.disabled=!!p.soldOut}
+function mpaint(){const p=view[mi];gal(p);if(p.sb&&!p.loaded){p.loaded=1;g('product_images?code=eq.'+encodeURIComponent(p.code)+'&select=thumb,full&order=position').then(r=>{if(r.length){p.gallery=r.map(x=>x.full||x.thumb);if(view[mi]===p)gal(p)}}).catch(()=>{p.loaded=0})}$('#mn').textContent=p.name;$('#mpr').textContent=p.price||'';$('#mc').textContent=p.code?'Code: '+p.code:'';$('#mds').textContent=p.description||'';
+ const dt=[];if(p.details)dt.push(['Details',p.details]);Object.entries(p.extra||{}).forEach(([k,v])=>dt.push([k,v]));
+ $('#mdt').innerHTML=dt.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');szr(p);pbtn(p)}
+$('#msz').onclick=e=>{const b=e.target.closest('.szb');if(!b||b.disabled)return;const p=view[mi];sz[p.fn]=b.dataset.s;saveSz();szr(p)};
+$('#th').onclick=e=>{const i=e.target.closest('img');if(i){gi=+i.dataset.g;gal(view[mi])}};
+function openModal(i){mi=i;gi=0;const m=$('#md');m.style.display='flex';requestAnimationFrame(()=>m.classList.add('v'));mpaint();document.body.style.overflow='hidden'}
 function closeModal(){const m=$('#md');m.classList.remove('v');setTimeout(()=>{m.style.display='none'},250);mi=-1;document.body.style.overflow=''}
-const step=d=>{if(mi<0)return;mi=(mi+d+view.length)%view.length;mpaint()};
+const step=d=>{if(mi<0)return;mi=(mi+d+view.length)%view.length;gi=0;mpaint()};
 $('#pv').onclick=()=>step(-1);$('#nx').onclick=()=>step(1);$('#cl').onclick=closeModal;$('#md').onclick=e=>{if(e.target.id==='md')closeModal()};
-$('#mp').onclick=()=>{const p=view[mi];toggle(p.fn,grid.querySelector(`.c[data-i="${mi}"]`))};
+$('#mp').onclick=()=>{const p=view[mi];if(p.soldOut)return;if(!chosen.has(p.fn)&&p.sizes&&p.sizes.length&&!sz[p.fn])return toast('Please choose a size');toggle(p.fn,grid.querySelector(`.c[data-i="${mi}"]`))};
 addEventListener('keydown',e=>{if(mi<0)return;if(e.key==='Escape')closeModal();if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
 let sx=0;$('.big').addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
 $('.big').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)step(d<0?1:-1)});
@@ -166,9 +182,9 @@ const setF=o=>{only=o;$('#fp').classList.toggle('on',o);$('#fa').classList.toggl
 $('#fa').onclick=()=>setF(false);$('#fp').onclick=()=>setF(true);
 $('#pill').onclick=()=>{setF(true);$('#collection').scrollIntoView()};
 $('#clr').onclick=()=>{chosen.clear();save();dock();render();toast('Selection cleared')};
-const WHATSAPP_NUMBER='8801832744383',TELEGRAM_NUMBER='8801832744383'; // country code + number, digits only
+const WHATSAPP_NUMBER=CONFIG.WHATSAPP,TELEGRAM_NUMBER=CONFIG.TELEGRAM;
 const go=u=>window.open(u,'_blank','noopener');
-const list=()=>products.filter(p=>chosen.has(p.fn)).map((p,i)=>`${i+1}. ${p.name}\nSize: ${p.size||'Size not mentioned'}\nPrice: ${p.price||'Price not mentioned'}\n${p.image}`).join('\n\n');
+const list=()=>products.filter(p=>chosen.has(p.fn)).map((p,i)=>`${i+1}. ${p.name}${p.code?' ('+p.code+')':''}\nSize: ${sz[p.fn]||p.size||'Not chosen'}\nPrice: ${p.price||'Price not mentioned'}\n${p.image}`).join('\n\n');
 const orderMsg=()=>'Hello PoloPort! I want to buy these products:\n\n'+list()+'\n\nPlease confirm availability and the final price. Thank you.';
 const shareMsg=()=>'Check out these PoloPort polos:\n\n'+list()+'\n\nSee the full collection: '+location.href.split('#')[0];
 const IC={"cart": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"9\" cy=\"20\" r=\"1.5\"/><circle cx=\"18\" cy=\"20\" r=\"1.5\"/><path d=\"M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6\"/></svg>", "wa": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z\"/></svg>", "tg": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z\"/></svg>", "mo": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"18\" cy=\"5\" r=\"3\"/><circle cx=\"6\" cy=\"12\" r=\"3\"/><circle cx=\"18\" cy=\"19\" r=\"3\"/><path d=\"M8.6 13.5l6.8 4M15.4 6.5l-6.8 4\"/></svg>"};
@@ -191,9 +207,15 @@ $('#ps').onclick=e=>{const b=e.target.closest('.rm');if(!b)return;const i=view.f
 addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('o'))sheetOpen(false)});
 addEventListener('scroll',()=>{const h=document.documentElement;$('#prog').style.width=(scrollY/(h.scrollHeight-innerHeight||1)*100)+'%'},{passive:true});
 $('#yr').textContent=new Date().getFullYear();
+const g=u=>fetch(CONFIG.SUPABASE_URL+'/rest/v1/'+u,{headers:{apikey:CONFIG.SUPABASE_KEY,Authorization:'Bearer '+CONFIG.SUPABASE_KEY}}).then(r=>r.ok?r.json():Promise.reject(new Error('Could not load products')));
+const rpc=n=>fetch(CONFIG.SUPABASE_URL+'/rest/v1/rpc/'+n,{method:'POST',headers:{apikey:CONFIG.SUPABASE_KEY,Authorization:'Bearer '+CONFIG.SUPABASE_KEY,'Content-Type':'application/json'},body:'{}'}).then(r=>r.ok?r.json():Promise.reject(new Error('Could not load stock')));
 async function load(){
  try{let items;
   if(window.EMBED)items=EMBED;
+  else if(CONFIG.SUPABASE_URL){
+   const [pr,stk,im]=await Promise.all([g('products?select=code,name,description,details,price,category,extra&status=eq.Active&order=sort,created_at'),rpc('stock_status'),g('product_images?select=code,thumb&position=eq.0')]);
+   items=pr.map(p=>{const sizes=stk.filter(x=>x.code===p.code).map(x=>({size:x.size,status:x.status})),m=im.find(x=>x.code===p.code),av=sizes.filter(x=>x.status!=='out'),out=sizes.length>0&&!av.length;
+    return{fn:p.code,code:p.code,sb:1,name:p.name,image:m?m.thumb:'',gallery:m?[m.thumb]:[],size:'',price:p.price==null?'':(CONFIG.CURRENCY||'৳')+Number(p.price).toLocaleString(),sizes,description:p.description,details:p.details,extra:p.extra||{},soldOut:out,stk:out?'out':av.some(x=>x.status==='low')?'low':'in'}})}
   else{const excel=await getExcelRows();let files=[...excel.values()].map(r=>r.file);
    if(!files.length)files=await getImageList(); // fallback if Excel is empty/unavailable
    items=files.filter(f=>/\.(jpe?g|png|webp|gif|avif)$/i.test(f)).map(f=>{const r=excel.get(f.toLowerCase())||{};
@@ -203,7 +225,7 @@ async function load(){
   ['a','b','c'].forEach((k,i)=>{const el=$('.fl.'+k),p=items[i];if(p){el.src=p.image;el.onload=()=>el.classList.add('ok')}});
   render();dock();
  }catch(e){console.error(e);const f=location.protocol==='file:';
-  grid.innerHTML='<div class="empty">'+(f?'Please open this site through your GitHub Pages link (or a local server) — browsers block loading the collection from a double-clicked file.':'Could not load the collection. Check that images.json exists and GitHub Pages has finished deploying.')+'</div>';$('#cnt').textContent=''}}
+  grid.innerHTML='<div class="empty">'+(f?'Please open this site through your GitHub Pages link (or a local server) — browsers block loading the collection from a double-clicked file.':'Could not load the collection. Check your internet, config.js (Supabase URL and key) and that the database is set up.')+'</div>';$('#cnt').textContent=''}}
 load();
 </script>
 </body></html>
