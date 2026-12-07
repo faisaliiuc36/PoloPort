@@ -208,7 +208,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('o'
 addEventListener('scroll',()=>{const h=document.documentElement;$('#prog').style.width=(scrollY/(h.scrollHeight-innerHeight||1)*100)+'%'},{passive:true});
 $('#yr').textContent=new Date().getFullYear();
 const KH=()=>{const h={apikey:CONFIG.SUPABASE_KEY,'Content-Type':'application/json'};if(String(CONFIG.SUPABASE_KEY).startsWith('eyJ'))h.Authorization='Bearer '+CONFIG.SUPABASE_KEY;return h};
-const sbf=(u,o)=>fetch(String(CONFIG.SUPABASE_URL).trim().replace(/\/+$/,'')+'/rest/v1/'+u,Object.assign({headers:KH()},o)).then(async r=>{if(!r.ok){let t='';try{t=(await r.text()).slice(0,200)}catch(e){}throw new Error('Database replied '+r.status+': '+t)}return r.json()});
+const sbf=(u,o)=>fetch(new URL(String(CONFIG.SUPABASE_URL).trim()).origin+'/rest/v1/'+u,Object.assign({headers:KH()},o)).then(async r=>{if(!r.ok){let t='';try{t=(await r.text()).slice(0,200)}catch(e){}throw new Error('Database replied '+r.status+': '+t)}return r.json()});
 const g=u=>sbf(u),rpc=n=>sbf('rpc/'+n,{method:'POST',body:'{}'});
 async function load(){
  try{let items;

@@ -38,7 +38,7 @@ textarea{min-height:76px;resize:vertical}label{display:block;font-size:12px;colo
 <div class="nav"><button data-t="dash" class="on">Dashboard</button><button data-t="prod">Products</button><button data-t="ord">Orders</button></div></div>
 <div id="pn"></div><div id="toast"></div>
 <script>
-const CUR=CONFIG.CURRENCY||'৳';const sb=CONFIG.SUPABASE_URL?supabase.createClient(CONFIG.SUPABASE_URL,CONFIG.SUPABASE_KEY):null;
+const CUR=CONFIG.CURRENCY||'৳';const sb=CONFIG.SUPABASE_URL?supabase.createClient(new URL(String(CONFIG.SUPABASE_URL).trim()).origin,String(CONFIG.SUPABASE_KEY).trim()):null;
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ST=['New','Confirmed','Packed','Shipped','Delivered','Cancelled'];
 let P=[],O=[],D={},tab='dash',ofil='All',q='',pend=[],tt;
