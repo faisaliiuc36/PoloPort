@@ -207,8 +207,9 @@ $('#ps').onclick=e=>{const b=e.target.closest('.rm');if(!b)return;const i=view.f
 addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('o'))sheetOpen(false)});
 addEventListener('scroll',()=>{const h=document.documentElement;$('#prog').style.width=(scrollY/(h.scrollHeight-innerHeight||1)*100)+'%'},{passive:true});
 $('#yr').textContent=new Date().getFullYear();
-const g=u=>fetch(CONFIG.SUPABASE_URL+'/rest/v1/'+u,{headers:{apikey:CONFIG.SUPABASE_KEY,Authorization:'Bearer '+CONFIG.SUPABASE_KEY}}).then(r=>r.ok?r.json():Promise.reject(new Error('Could not load products')));
-const rpc=n=>fetch(CONFIG.SUPABASE_URL+'/rest/v1/rpc/'+n,{method:'POST',headers:{apikey:CONFIG.SUPABASE_KEY,Authorization:'Bearer '+CONFIG.SUPABASE_KEY,'Content-Type':'application/json'},body:'{}'}).then(r=>r.ok?r.json():Promise.reject(new Error('Could not load stock')));
+const KH=()=>{const h={apikey:CONFIG.SUPABASE_KEY,'Content-Type':'application/json'};if(String(CONFIG.SUPABASE_KEY).startsWith('eyJ'))h.Authorization='Bearer '+CONFIG.SUPABASE_KEY;return h};
+const sbf=(u,o)=>fetch(String(CONFIG.SUPABASE_URL).trim().replace(/\/+$/,'')+'/rest/v1/'+u,Object.assign({headers:KH()},o)).then(async r=>{if(!r.ok){let t='';try{t=(await r.text()).slice(0,200)}catch(e){}throw new Error('Database replied '+r.status+': '+t)}return r.json()});
+const g=u=>sbf(u),rpc=n=>sbf('rpc/'+n,{method:'POST',body:'{}'});
 async function load(){
  try{let items;
   if(window.EMBED)items=EMBED;
@@ -225,7 +226,7 @@ async function load(){
   ['a','b','c'].forEach((k,i)=>{const el=$('.fl.'+k),p=items[i];if(p){el.src=p.image;el.onload=()=>el.classList.add('ok')}});
   render();dock();
  }catch(e){console.error(e);const f=location.protocol==='file:';
-  grid.innerHTML='<div class="empty">'+(f?'Please open this site through your GitHub Pages link (or a local server) — browsers block loading the collection from a double-clicked file.':'Could not load the collection. Check your internet, config.js (Supabase URL and key) and that the database is set up.')+'</div>';$('#cnt').textContent=''}}
+  grid.innerHTML='<div class="empty">'+(f?'Please open this site through your GitHub Pages link (or a local server) — browsers block loading the collection from a double-clicked file.':'Could not load the collection. Check your internet, config.js (Supabase URL and key) and that the database is set up.')+'<br><small>'+esc(e.message)+'</small></div>';$('#cnt').textContent=''}}
 load();
 </script>
 </body></html>
