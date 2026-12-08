@@ -96,6 +96,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:40px 0 10px}
 .cap small{display:block;font:500 15px Fredoka,sans-serif;color:var(--pink);margin-top:3px;opacity:0;animation:wr .6s .55s forwards}
 .cap.fin::after{content:'';display:block;height:2px;width:0;background:#1f8a70;margin-top:6px;animation:ul .9s .5s forwards}
 @keyframes wr{to{opacity:1;transform:none}}@keyframes ul{to{width:62%}}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}.cats .chip{flex:none}
 </style></head><body>
 <div id="prog"></div>
 <header><div class="nav"><a class="logo" href="#">Polo<b>Port</b></a><button id="pill" aria-label="Show picked">♥ <span id="pc">0</span> picked</button></div></header>
@@ -104,6 +105,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:40px 0 10px}
 <span class="dot" style="width:18px;height:18px;left:46%;top:12%"></span><span class="dot" style="width:10px;height:10px;left:60%;bottom:14%;animation-delay:-2s"></span>
 <img class="fl a" alt=""><img class="fl b" alt=""><img class="fl c" alt=""></section>
 <div id="collection" class="tools"><input id="q" type="search" placeholder="Search styles…" aria-label="Search"><button class="chip on" id="fa">All</button><button class="chip" id="fp">♥ Picked</button></div>
+<div class="cats" id="cats" style="display:none"></div>
 <div class="cnt" id="cnt">Loading…</div>
 <div id="grid"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
 <footer>© <span id="yr"></span> PoloPort · Wholesale</footer>
@@ -143,7 +145,7 @@ async function getExcelRows(){
  }catch(e){console.warn('Excel could not be loaded:',e);return new Map()}
 }
 const $=s=>document.querySelector(s),grid=$('#grid');
-let products=[],view=[],chosen=new Set(),q='',only=false,mi=-1,io;
+let products=[],view=[],chosen=new Set(),q='',only=false,mi=-1,io,cat='',CATS=[],CT=[];
 try{chosen=new Set(JSON.parse(localStorage.getItem('pp')||'[]'))}catch(e){}
 const save=()=>{try{localStorage.setItem('pp',JSON.stringify([...chosen]))}catch(e){}};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -153,7 +155,7 @@ function reveal(){io&&io.disconnect();const cs=[...grid.querySelectorAll('.c')];
  if(!('IntersectionObserver' in window)){cs.forEach(c=>c.classList.add('in'));return}
  io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});cs.forEach(c=>io.observe(c))}
 function render(){
- view=products.filter(p=>(!q||p.name.toLowerCase().includes(q))&&(!only||chosen.has(p.fn)));
+ view=products.filter(p=>(!q||p.name.toLowerCase().includes(q))&&(!only||chosen.has(p.fn))&&(!cat||p.category===cat));
  $('#cnt').textContent=view.length+(view.length===1?' style':' styles');
  if(!view.length){grid.innerHTML='<div class="empty">'+(only?'Nothing picked yet — tap the ♥ on a style you like.':'No styles match your search.')+'</div>';return}
  grid.innerHTML=view.map((p,i)=>`<article class="c${chosen.has(p.fn)?' on':''}" data-i="${i}" style="--d:${(i%4)*.08}s"><div class="ph"><img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" onerror="this.style.visibility='hidden'"><button class="hb" aria-label="Pick ${esc(p.name)}">♥</button></div><h3>${esc(p.name)}</h3>${p.stk?`<div class="so ${p.stk}">${{in:'In stock',low:'Low stock',out:'Sold out'}[p.stk]}</div>`:''}${info(p)?`<div class="m">${esc(info(p))}</div>`:''}</article>`).join('');
@@ -236,7 +238,7 @@ $('#pill').onclick=()=>{setF(true);$('#collection').scrollIntoView()};
 $('#clr').onclick=()=>{chosen.clear();save();dock();render();toast('Selection cleared')};
 const WHATSAPP_NUMBER=CONFIG.WHATSAPP,TELEGRAM_NUMBER=CONFIG.TELEGRAM;
 const go=u=>window.open(u,'_blank','noopener');
-const list=()=>products.filter(p=>chosen.has(p.fn)).map((p,i)=>`${i+1}. ${p.name}${p.code?' ('+p.code+')':''}\nSize: ${sz[p.fn]||p.size||'Not chosen'}\nPrice: ${p.price||'Price not mentioned'}\n${p.image}`).join('\n\n');
+const list=()=>products.filter(p=>chosen.has(p.fn)).map((p,i)=>`${i+1}. ${p.name}${p.code?' ('+p.code+')':''}\nSize: ${sz[p.fn]||p.size||'Not chosen'}\nPrice: ${p.price||'Price not mentioned'}\nLink: ${location.href.split('#')[0]}#p=${encodeURIComponent(p.fn)}`).join('\n\n');
 const orderMsg=()=>'Hello PoloPort! I want to buy these products:\n\n'+list()+'\n\nPlease confirm availability and the final price. Thank you.';
 const shareMsg=()=>'Check out these PoloPort polos:\n\n'+list()+'\n\nSee the full collection: '+location.href.split('#')[0];
 const IC={"cart": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"9\" cy=\"20\" r=\"1.5\"/><circle cx=\"18\" cy=\"20\" r=\"1.5\"/><path d=\"M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6\"/></svg>", "wa": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z\"/></svg>", "tg": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z\"/></svg>", "mo": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"18\" cy=\"5\" r=\"3\"/><circle cx=\"6\" cy=\"12\" r=\"3\"/><circle cx=\"18\" cy=\"19\" r=\"3\"/><path d=\"M8.6 13.5l6.8 4M15.4 6.5l-6.8 4\"/></svg>"};
@@ -262,13 +264,16 @@ $('#yr').textContent=new Date().getFullYear();
 const KH=()=>{const h={apikey:CONFIG.SUPABASE_KEY,'Content-Type':'application/json'};if(String(CONFIG.SUPABASE_KEY).startsWith('eyJ'))h.Authorization='Bearer '+CONFIG.SUPABASE_KEY;return h};
 const sbf=(u,o)=>fetch(new URL(String(CONFIG.SUPABASE_URL).trim()).origin+'/rest/v1/'+u,Object.assign({headers:KH()},o)).then(async r=>{if(!r.ok){let t='';try{t=(await r.text()).slice(0,200)}catch(e){}throw new Error('Database replied '+r.status+': '+t)}return r.json()});
 const g=u=>sbf(u),rpc=n=>sbf('rpc/'+n,{method:'POST',body:'{}'});
+function openHash(){const m=location.hash.match(/^#p=(.+)$/);if(!m)return;const c=decodeURIComponent(m[1]),i=view.findIndex(p=>p.fn===c);if(i>=0)openModal(i)}
+function drawCats(){const c=$('#cats');if(!CATS.length){c.style.display='none';return}c.style.display='';c.innerHTML=['',...CATS].map(n=>`<button class="chip${cat===n?' on':''}" data-c="${esc(n)}">${n?esc(n):'All styles'}</button>`).join('')}
+$('#cats').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;drawCats();render()};
 async function load(){
  try{let items;
   if(window.EMBED)items=EMBED;
   else if(CONFIG.SUPABASE_URL){
-   const [pr,stk,im]=await Promise.all([g('products?select=code,name,description,details,price,category,extra&status=eq.Active&order=sort,created_at'),rpc('stock_status'),g('product_images?select=code,thumb&position=eq.0')]);
+   let pr,stk,im;[pr,stk,im,CT]=await Promise.all([g('products?select=code,name,description,details,price,category,extra&status=eq.Active&order=sort,created_at'),rpc('stock_status'),g('product_images?select=code,thumb&position=eq.0'),g('categories?select=name&order=sort,name').catch(()=>[])]);
    items=pr.map(p=>{const sizes=stk.filter(x=>x.code===p.code).map(x=>({size:x.size,status:x.status})),m=im.find(x=>x.code===p.code),av=sizes.filter(x=>x.status!=='out'),out=sizes.length>0&&!av.length;
-    return{fn:p.code,code:p.code,sb:1,name:p.name,image:m?m.thumb:'',gallery:m?[m.thumb]:[],size:'',price:p.price==null?'':(CONFIG.CURRENCY||'৳')+Number(p.price).toLocaleString(),sizes,description:p.description,details:p.details,extra:p.extra||{},soldOut:out,stk:out?'out':av.some(x=>x.status==='low')?'low':'in'}})}
+    return{fn:p.code,code:p.code,sb:1,category:p.category||'',name:p.name,image:m?m.thumb:'',gallery:m?[m.thumb]:[],size:'',price:p.price==null?'':(CONFIG.CURRENCY||'৳')+Number(p.price).toLocaleString(),sizes,description:p.description,details:p.details,extra:p.extra||{},soldOut:out,stk:out?'out':av.some(x=>x.status==='low')?'low':'in'}})}
   else{const excel=await getExcelRows();let files=[...excel.values()].map(r=>r.file);
    if(!files.length)files=await getImageList(); // fallback if Excel is empty/unavailable
    items=files.filter(f=>/\.(jpe?g|png|webp|gif|avif)$/i.test(f)).map(f=>{const r=excel.get(f.toLowerCase())||{};
@@ -276,7 +281,8 @@ async function load(){
     return{fn:f,image:asset('images/'+f),name:r.name||stem.replace(/\b\w/g,c=>c.toUpperCase()),size:r.size,price:r.price}})}
   products=items;chosen=new Set([...chosen].filter(x=>items.some(p=>p.fn===x)));
   ['a','b','c'].forEach((k,i)=>{const el=$('.fl.'+k),p=items[i];if(p){el.src=p.image;el.onload=()=>el.classList.add('ok')}});
-  render();dock();
+  const used=new Set(items.map(p=>p.category).filter(Boolean));CATS=[...CT.map(c=>c.name).filter(n=>used.has(n)),...[...used].filter(n=>!CT.some(c=>c.name===n)).sort()];
+  drawCats();render();dock();openHash();
  }catch(e){console.error(e);const f=location.protocol==='file:';
   grid.innerHTML='<div class="empty">'+(f?'Please open this site through your GitHub Pages link (or a local server) — browsers block loading the collection from a double-clicked file.':'Could not load the collection. Check your internet, config.js (Supabase URL and key) and that the database is set up.')+'<br><small>'+esc(e.message)+'</small></div>';$('#cnt').textContent=''}}
 load();
